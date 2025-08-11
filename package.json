@@ -1,0 +1,40 @@
+{
+  "name": "dedefi",
+  "version": "1.0.0",
+  "description": "Decentralized P2P Lending Platform",
+  "private": true,
+  "workspaces": [
+    "contracts",
+    "relayer",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:contracts\" \"npm run dev:relayer\" \"npm run dev:frontend\"",
+    "dev:contracts": "cd contracts && npm run node",
+    "dev:relayer": "cd relayer && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "npm run build:contracts && npm run build:relayer && npm run build:frontend",
+    "build:contracts": "cd contracts && npm run compile",
+    "build:relayer": "cd relayer && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "test": "npm run test:contracts && npm run test:relayer",
+    "test:contracts": "cd contracts && npm test",
+    "test:relayer": "cd relayer && npm test",
+    "clean": "npm run clean:contracts && npm run clean:relayer && npm run clean:frontend",
+    "clean:contracts": "cd contracts && npx hardhat clean",
+    "clean:relayer": "cd relayer && rm -rf dist",
+    "clean:frontend": "cd frontend && rm -rf .next out"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "keywords": [
+    "defi",
+    "lending",
+    "p2p",
+    "ethereum",
+    "blockchain"
+  ],
+  "author": "DeDeFi Team",
+  "license": "MIT"
+}
